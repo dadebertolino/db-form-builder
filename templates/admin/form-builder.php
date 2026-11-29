@@ -151,6 +151,18 @@
                         <label for="dbfb-submit-text"><?php _e('Testo pulsante invio', 'db-form-builder'); ?></label>
                         <input type="text" id="dbfb-submit-text" value="<?php echo esc_attr($form_settings['submit_text']); ?>">
                     </div>
+
+                    <?php // 2.26.0: lingua del form ?>
+                    <div class="dbfb-settings-row">
+                        <label for="dbfb-language"><?php _e('Lingua del form', 'db-form-builder'); ?></label>
+                        <select id="dbfb-language">
+                            <option value=""><?php _e('Lingua del sito', 'db-form-builder'); ?></option>
+                            <?php foreach (DBFB_I18n::available_locales() as $dbfb_locale => $dbfb_locale_name) : ?>
+                                <option value="<?php echo esc_attr($dbfb_locale); ?>" <?php selected($form_settings['language'] ?? '', $dbfb_locale); ?>><?php echo esc_html($dbfb_locale_name); ?></option>
+                            <?php endforeach; ?>
+                        </select>
+                        <p class="description"><?php _e('Lingua dei testi di sistema del form (campi obbligatori, messaggi di errore, link all\'informativa) e delle risposte all\'utente. Utile per un form in inglese su un sito italiano. I testi che scrivi tu (etichette, messaggio di successo, email di conferma) vanno scritti direttamente in questa lingua. La notifica all\'amministratore resta nella lingua del sito.', 'db-form-builder'); ?></p>
+                    </div>
                     
                     <div class="dbfb-settings-row">
                         <label for="dbfb-success-message"><?php _e('Messaggio di successo', 'db-form-builder'); ?></label>

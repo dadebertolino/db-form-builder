@@ -45,6 +45,7 @@ Plugin WordPress per la creazione di form con drag & drop, logica condizionale, 
 - **Anteprima** — Visualizza il form nel builder prima di pubblicare
 - **Template predefiniti** — 5 modelli pronti all'uso
 - **Integrazione WordPress** — Shortcode, blocco Gutenberg, widget classico
+- **Lingua del form** — ogni form può avere una lingua diversa da quella del sito (traduzione inglese inclusa)
 - **Accessibilità WCAG 2.1 AA** — ARIA completo, focus management, contrasto, reduced motion, high contrast mode
 
 ## Privacy by design (2.3.0+)
@@ -559,6 +560,16 @@ Dalla 2.19.0 ogni risposta ha uno stato: **Nuova**, **Letta** o **Archiviata**. 
 - Web app (2.21.0+): navigazione da tastiera, focus sul titolo a ogni cambio di vista, annunci `aria-live` per aggiornamenti e cambi di stato, errori dei moduli associati ai campi (`aria-invalid` + `aria-describedby`), tema chiaro/scuro con contrasti AA
 
 ## Changelog
+
+### 2.26.0 — Lingua del form
+
+Nessuna migrazione dello schema.
+
+- **Lingua del form** (Impostazioni Form → Lingua del form): un form può usare una lingua diversa da quella del sito, ad esempio un modulo inglese su un sito italiano. Durante la visualizzazione e l'invio il plugin passa a quella lingua (`switch_to_locale()`): campi obbligatori, "Seleziona…", link all'informativa, testi dei passi, messaggi di validazione e di errore, risposta dopo l'invio, testi automatici dell'email di conferma e pagina pubblica di revoca dei consensi. I testi scritti dall'amministratore (etichette, messaggio di successo, email di conferma) vanno scritti direttamente nella lingua scelta.
+- **Notifica all'amministratore nella lingua del sito:** riepilogo dei dati, riepilogo dei consensi e notifica restano nella lingua del sito anche quando il form usa un'altra lingua (`DBFB_I18n::in_site_locale()`).
+- **Traduzione inglese inclusa** (`languages/db-form-builder-en_US.po/.mo`) dei testi visibili a chi compila il form. Le lingue selezionabili sono quelle con un file di traduzione nella cartella `languages/` del plugin, più l'italiano. Il plugin ora carica il proprio dominio di traduzione (`load_plugin_textdomain`).
+- **Più form in lingue diverse nella stessa pagina:** un form in altra lingua porta `lang` e le proprie stringhe JavaScript (`data-dbfb-strings`); `frontend.js` le preferisce a quelle globali di `wp_localize_script`. Le stringhe dell'interfaccia sono centralizzate in `DBFB_I18n::js_strings()`.
+- Import/export: l'impostazione `language` viene esportata e validata all'import come le altre.
 
 ### 2.25.0 — Impostazioni nella web app e identità del sito
 

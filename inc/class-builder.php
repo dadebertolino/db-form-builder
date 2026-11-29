@@ -20,6 +20,7 @@ class DBFB_Builder {
 
         $default_settings = [
             'submit_text' => __('Invia', 'db-form-builder'),
+            'language' => '',
             // 2.15.0: dopo l'invio mostra il messaggio oppure reindirizza.
             'after_submit' => 'message',
             'redirect_url' => '',
@@ -192,6 +193,8 @@ class DBFB_Builder {
     public static function sanitize_settings($settings) {
         return [
             'submit_text' => sanitize_text_field($settings['submit_text'] ?? 'Invia'),
+            // 2.26.0: lingua del form ('' = lingua del sito).
+            'language' => DBFB_I18n::sanitize_locale($settings['language'] ?? ''),
             'success_message' => wp_kses_post($settings['success_message'] ?? ''),
             'after_submit' => ($settings['after_submit'] ?? '') === 'redirect' ? 'redirect' : 'message',
             'track_attribution' => !empty($settings['track_attribution']),

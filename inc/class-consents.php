@@ -440,6 +440,15 @@ class DBFB_Consents {
             wp_die(esc_html__('Link di revoca non valido. Copia il link completo dall\'email ricevuta.', 'db-form-builder'), esc_html($title), ['response' => 403]);
         }
 
+        // 2.26.0: la pagina usa la lingua del form da cui arriva l'invio.
+        $all_rows = self::for_submission($submission_id);
+        if ($all_rows) {
+            $form_settings = get_post_meta((int) $all_rows[0]->form_id, '_dbfb_settings', true) ?: [];
+            if (DBFB_I18n::switch_to_form_locale($form_settings)) {
+                $title = __('Revoca del consenso', 'db-form-builder');
+            }
+        }
+
         $active = self::active_for_submission($submission_id);
 
         if ($is_post) {

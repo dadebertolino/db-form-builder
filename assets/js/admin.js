@@ -898,6 +898,7 @@
             
             const settings = {
                 submit_text: $('#dbfb-submit-text').val(),
+                language: $('#dbfb-language').val() || '',
                 success_message: $('#dbfb-success-message').val(),
                 after_submit: $('input[name="dbfb-after-submit"]:checked').val() || 'message',
                 redirect_url: $('#dbfb-redirect-url').val(),

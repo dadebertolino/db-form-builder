@@ -1,0 +1,258 @@
+# English translation of DB Form Builder (frontend strings).
+# Copyright (C) Davide Bertolino. Distributed under the same license as the plugin.
+msgid ""
+msgstr ""
+"Project-Id-Version: DB Form Builder 2.26.0\n"
+"PO-Revision-Date: 2026-11-29 10:00+0100\n"
+"Last-Translator: Davide Bertolino\n"
+"Language-Team: English\n"
+"Language: en_US\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Domain: db-form-builder\n"
+
+msgid "Progresso form"
+msgstr "Form progress"
+
+#, php-format
+msgid "Passo %1$s di %2$s"
+msgstr "Step %1$s of %2$s"
+
+msgid "(obbligatorio)"
+msgstr "(required)"
+
+msgid "Seleziona..."
+msgstr "Select…"
+
+msgid "Trascina qui i file o clicca per selezionare"
+msgstr "Drag files here or click to select"
+
+#, php-format
+msgid "Formati: %s — Max %d MB%s"
+msgstr "Formats: %s — Max %d MB%s"
+
+msgid "File multipli"
+msgstr "Multiple files"
+
+msgid "Passo precedente"
+msgstr "Previous step"
+
+msgid "Indietro"
+msgstr "Back"
+
+msgid "Passo successivo"
+msgstr "Next step"
+
+msgid "Avanti"
+msgstr "Next"
+
+msgid "Antispam non attivo"
+msgstr "Anti-spam not active"
+
+msgid "Antispam reCAPTCHA non attivo"
+msgstr "reCAPTCHA anti-spam not active"
+
+#, php-format
+msgid "Per inviare il modulo accetta i cookie %s, necessari alla verifica anti-spam Google reCAPTCHA."
+msgstr "To send the form, accept the %s cookies required by the Google reCAPTCHA anti-spam check."
+
+msgid "Modifica le preferenze cookie"
+msgstr "Change cookie preferences"
+
+msgid "Acconsento al trattamento dei dati personali"
+msgstr "I agree to the processing of my personal data"
+
+msgid "Leggi l'informativa privacy"
+msgstr "Read the privacy notice"
+
+msgid "(si apre in una nuova finestra)"
+msgstr "(opens in a new window)"
+
+msgid "Consensi facoltativi"
+msgstr "Optional consents"
+
+msgid "Informativa"
+msgstr "Privacy notice"
+
+msgid "Invia"
+msgstr "Send"
+
+msgid "Invio in corso..."
+msgstr "Sending…"
+
+msgid "Questo sito è protetto da reCAPTCHA e si applicano la"
+msgstr "This site is protected by reCAPTCHA and the Google"
+
+msgid "Privacy Policy"
+msgstr "Privacy Policy"
+
+msgid "e i"
+msgstr "and"
+
+msgid "Termini di Servizio"
+msgstr "Terms of Service"
+
+msgid "di Google."
+msgstr "apply."
+
+msgid "Form non trovato"
+msgstr "Form not found"
+
+msgid "Form inviato con successo!"
+msgstr "Your form has been sent."
+
+#, php-format
+msgid "Hai raggiunto il limite di %1$d invii. Riprova tra %2$d minuti."
+msgstr "You have reached the limit of %1$d submissions. Please try again in %2$d minutes."
+
+msgid "Devi acconsentire al trattamento dei dati personali per procedere."
+msgstr "Please agree to the processing of your personal data to continue."
+
+msgid "Per inviare il modulo accetta i cookie necessari alla verifica anti-spam."
+msgstr "To send the form, accept the cookies required by the anti-spam check."
+
+msgid "Verifica anti-spam non completata. Ricarica la pagina e riprova."
+msgstr "Anti-spam check not completed. Please reload the page and try again."
+
+msgid "Verifica anti-spam fallita. Riprova."
+msgstr "Anti-spam check failed. Please try again."
+
+#, php-format
+msgid "Il campo \"%s\" è obbligatorio"
+msgstr "The \"%s\" field is required"
+
+msgid "Richiesta non valida: ricarica la pagina e riprova."
+msgstr "Invalid request: please reload the page and try again."
+
+msgid "Troppi invii in poco tempo. Riprova tra qualche minuto."
+msgstr "Too many submissions in a short time. Please try again in a few minutes."
+
+#, php-format
+msgid "Errore durante il caricamento di \"%s\""
+msgstr "Error uploading \"%s\""
+
+#, php-format
+msgid "Il file \"%1$s\" supera la dimensione massima di %2$d MB"
+msgstr "The file \"%1$s\" exceeds the maximum size of %2$d MB"
+
+#, php-format
+msgid "Il tipo di file \"%s\" non è consentito per motivi di sicurezza"
+msgstr "The file type \"%s\" is not allowed for security reasons"
+
+#, php-format
+msgid "Il tipo di file \"%1$s\" non è ammesso. Formati consentiti: %2$s"
+msgstr "The file type \"%1$s\" is not allowed. Allowed formats: %2$s"
+
+#, php-format
+msgid "Il file \"%s\" non è un tipo riconosciuto o il contenuto non corrisponde all'estensione"
+msgstr "The file \"%s\" is not a recognised type or its content does not match its extension"
+
+#, php-format
+msgid "Il contenuto del file \"%s\" non corrisponde alla sua estensione"
+msgstr "The content of the file \"%s\" does not match its extension"
+
+#, php-format
+msgid "Il tipo di contenuto del file \"%s\" non è consentito per motivi di sicurezza"
+msgstr "The content type of the file \"%s\" is not allowed for security reasons"
+
+#, php-format
+msgid "Impossibile salvare il file \"%s\""
+msgstr "Could not save the file \"%s\""
+
+msgid "Impossibile creare la cartella di upload"
+msgstr "Could not create the upload folder"
+
+msgid "Formato non ammesso"
+msgstr "Format not allowed"
+
+#, php-format
+msgid "File troppo grande (max %s MB)"
+msgstr "File too large (max %s MB)"
+
+#, php-format
+msgid "Rimuovi %s"
+msgstr "Remove %s"
+
+msgid "Correggi gli errori nei file allegati prima di inviare."
+msgstr "Please fix the errors in the attached files before sending."
+
+msgid "Si è verificato un errore. Riprova."
+msgstr "Something went wrong. Please try again."
+
+msgid "Errore reCAPTCHA. Ricarica la pagina e riprova."
+msgstr "reCAPTCHA error. Please reload the page and try again."
+
+msgid "Completa la verifica \"Non sono un robot\""
+msgstr "Please complete the \"I'm not a robot\" check"
+
+msgid "Verifica anti-spam in caricamento, riprova tra qualche istante."
+msgstr "The anti-spam check is loading, please try again in a moment."
+
+msgid "Sessione scaduta: ricarica la pagina e riprova."
+msgstr "Session expired: please reload the page and try again."
+
+msgid "Questo campo è obbligatorio"
+msgstr "This field is required"
+
+msgid "Documenti:"
+msgstr "Documents:"
+
+msgid "Per revocare i consensi facoltativi:"
+msgstr "To withdraw your optional consents:"
+
+msgid "Revoca i consensi facoltativi"
+msgstr "Withdraw optional consents"
+
+msgid "Sì"
+msgstr "Yes"
+
+msgid "No"
+msgstr "No"
+
+msgid "Revocato"
+msgstr "Withdrawn"
+
+msgid "Revoca del consenso"
+msgstr "Withdraw consent"
+
+msgid "Troppe richieste in poco tempo. Riprova tra qualche minuto."
+msgstr "Too many requests in a short time. Please try again in a few minutes."
+
+msgid "Link di revoca non valido. Copia il link completo dall'email ricevuta."
+msgstr "Invalid withdrawal link. Please copy the full link from the email you received."
+
+msgid "Richiesta non valida: apri di nuovo il link dall'email e riprova."
+msgstr "Invalid request: please open the link from the email again and try again."
+
+msgid "Nessun consenso selezionato: non è cambiato nulla."
+msgstr "No consent selected: nothing has changed."
+
+msgid "Non ci sono consensi attivi da revocare per questo invio: potrebbero essere già stati revocati."
+msgstr "There are no active consents to withdraw for this submission: they may already have been withdrawn."
+
+msgid "Seleziona i consensi che vuoi revocare e conferma. La revoca non ha effetto sui trattamenti già svolti (art. 7.3 GDPR)."
+msgstr "Select the consents you want to withdraw and confirm. Withdrawal does not affect processing already carried out (Art. 7(3) GDPR)."
+
+msgid "Consensi dati"
+msgstr "Consents given"
+
+#, php-format
+msgid "Dato il %s"
+msgstr "Given on %s"
+
+msgid "Revoca i consensi selezionati"
+msgstr "Withdraw the selected consents"
+
+msgid "attivo"
+msgstr "active"
+
+msgid "revocato"
+msgstr "withdrawn"
+
+#, php-format
+msgid "Hai revocato %d consenso. Da ora non useremo più i tuoi dati per quella finalità."
+msgid_plural "Hai revocato %d consensi. Da ora non useremo più i tuoi dati per quelle finalità."
+msgstr[0] "You have withdrawn %d consent. From now on we will no longer use your data for that purpose."
+msgstr[1] "You have withdrawn %d consents. From now on we will no longer use your data for those purposes."
