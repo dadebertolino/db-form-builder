@@ -29,6 +29,17 @@
         step_progress: 'Passo %1$s di %2$s'
     }, (window.dbfb && window.dbfb.strings) || {});
 
+    // 2.26.0: un form in una lingua diversa da quella della pagina porta le
+    // proprie stringhe in data-dbfb-strings; si risale dall'elemento al form.
+    function t(ctx, key) {
+        var $f = ctx && ctx.jquery ? ctx : $(ctx);
+        if (!$f.is('form.dbfb-form')) {
+            $f = $f.closest('form.dbfb-form');
+        }
+        var own = $f.length ? $f.data('dbfbStrings') : null;
+        return (own && own[key]) || i18n[key];
+    }
+
     function sprintf(tpl) {
         var args = Array.prototype.slice.call(arguments, 1);
         var i = 0;
@@ -418,14 +429,14 @@
                     if (isError) hasError = true;
                     
                     var errorMsg = '';
-                    if (!extOk) errorMsg = i18n.file_type;
-                    else if (!sizeOk) errorMsg = sprintf(i18n.file_too_large, maxSizeMB);
+                    if (!extOk) errorMsg = t($input, 'file_type');
+                    else if (!sizeOk) errorMsg = sprintf(t($input, 'file_too_large'), maxSizeMB);
                     
                     var $item = $('<div class="dbfb-file-item' + (isError ? ' dbfb-file-error' : '') + '">' +
                         '<span class="dbfb-file-name">' + escHtml(file.name) + '</span>' +
                         '<span class="dbfb-file-size">' + formatFileSize(file.size) + '</span>' +
                         (errorMsg ? '<span class="dbfb-file-error-msg">' + escHtml(errorMsg) + '</span>' : '') +
-                        '<button type="button" class="dbfb-file-remove" data-index="' + i + '" aria-label="' + escHtml(sprintf(i18n.remove_file, file.name)) + '">&times;</button>' +
+                        '<button type="button" class="dbfb-file-remove" data-index="' + i + '" aria-label="' + escHtml(sprintf(t($input, 'remove_file'), file.name)) + '">&times;</button>' +
                     '</div>');
                     
                     $list.append($item);
@@ -686,7 +697,7 @@
             
             if ($dz.find('.dbfb-file-error').length) {
                 fileError = true;
-                showMessage($form, 'error', i18n.file_errors);
+                showMessage($form, 'error', t($form, 'file_errors'));
                 return false;
             }
         });
@@ -741,7 +752,7 @@
                     // segnaliamo invece di fallire in silenzio (2.13.0).
                     if (!response || typeof response !== 'object') {
                         console.warn('DBFB: risposta inattesa dal server', response);
-                        showMessage($form, 'error', i18n.generic_error);
+                        showMessage($form, 'error', t($form, 'generic_error'));
                         return;
                     }
                     if (response.success) {
@@ -792,7 +803,7 @@
                                     $multistep.find('.dbfb-step').first().show().removeAttr('aria-hidden');
                                     var total = $multistep.find('.dbfb-step').length;
                                     $multistep.find('.dbfb-progress-bar').css('width', Math.round(100 / total) + '%');
-                                    $multistep.find('.dbfb-progress-text').text(sprintf(i18n.step_progress, 1, total));
+                                    $multistep.find('.dbfb-progress-text').text(sprintf(t($multistep, 'step_progress'), 1, total));
                                     $multistep.find('.dbfb-progress').attr('aria-valuenow', 1);
                                     
                                     // Show form elements again
@@ -817,7 +828,7 @@
                     } else {
                         var errData = response.data || {};
                         console.warn('DBFB: invio rifiutato', errData.code || '', errData.message || '');
-                        showMessage($form, 'error', errData.message || i18n.generic_error);
+                        showMessage($form, 'error', errData.message || t($form, 'generic_error'));
                         if (errData.code === 'recaptcha_consent') {
                             $form.find('.dbfb-recaptcha-placeholder').prop('hidden', false);
                         }
@@ -834,15 +845,15 @@
                     // 429 = rate limit globale per IP.
                     var data = (xhr.responseJSON && xhr.responseJSON.data) || null;
                     console.warn('DBFB: invio non riuscito', xhr.status, status, error, data || xhr.responseText);
-                    var msg = i18n.generic_error;
+                    var msg = t($form, 'generic_error');
                     if (data && data.message) {
                         msg = data.message;
                     } else if (data && data.code === 'bad_origin') {
-                        msg = i18n.bad_origin;
+                        msg = t($form, 'bad_origin');
                     } else if (xhr.status === 403) {
-                        msg = i18n.session_expired;
+                        msg = t($form, 'session_expired');
                     } else if (xhr.status === 429) {
-                        msg = i18n.rate_limited;
+                        msg = t($form, 'rate_limited');
                     }
                     showMessage($form, 'error', msg);
                 },
@@ -858,15 +869,15 @@
             return;
         }
         if (rcState === 'loading') {
-            showMessage($form, 'error', i18n.recaptcha_loading);
+            showMessage($form, 'error', t($form, 'recaptcha_loading'));
             return;
         }
         if (rcState !== 'ready' || typeof grecaptcha === 'undefined') {
             if (rcState === 'error') {
-                showMessage($form, 'error', i18n.recaptcha_error);
+                showMessage($form, 'error', t($form, 'recaptcha_error'));
             } else {
                 // Consenso mancante: stesso messaggio del server.
-                showMessage($form, 'error', i18n.recaptcha_consent);
+                showMessage($form, 'error', t($form, 'recaptcha_consent'));
                 $form.find('.dbfb-recaptcha-placeholder').prop('hidden', false);
             }
             return;
@@ -877,13 +888,13 @@
                     submitForm(token);
                 }, function(err) {
                     console.warn('DBFB: errore reCAPTCHA v3', err);
-                    showMessage($form, 'error', i18n.recaptcha_error);
+                    showMessage($form, 'error', t($form, 'recaptcha_error'));
                 });
             });
         } else {
             var rcResponse = v2WidgetId !== undefined ? grecaptcha.getResponse(v2WidgetId) : '';
             if (!rcResponse) {
-                showMessage($form, 'error', i18n.recaptcha_required);
+                showMessage($form, 'error', t($form, 'recaptcha_required'));
                 return;
             }
             submitForm(rcResponse);
@@ -938,7 +949,7 @@
                 // Update progress
                 var pct = Math.round(((currentStep + 1) / totalSteps) * 100);
                 $progressBar.css('width', pct + '%');
-                $progressText.text(sprintf(i18n.step_progress, currentStep + 1, totalSteps));
+                $progressText.text(sprintf(t($progressText, 'step_progress'), currentStep + 1, totalSteps));
                 $progress.attr('aria-valuenow', currentStep + 1);
                 
                 // Scroll to top of form
@@ -987,7 +998,7 @@
                             $input.attr('aria-invalid', 'true');
                             var $errorDiv = $group.find('.dbfb-field-error');
                             if ($errorDiv.length && !$errorDiv.text()) {
-                                $errorDiv.text(i18n.required);
+                                $errorDiv.text(t($errorDiv, 'required'));
                             }
                         }
                     });

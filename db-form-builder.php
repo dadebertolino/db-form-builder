@@ -3,10 +3,11 @@
  * Plugin Name: DB Form Builder
  * Plugin URI: https://www.davidebertolino.it
  * Description: Form builder con drag & drop, logica condizionale, reCAPTCHA gated dal consenso, email personalizzabili, export CSV con header esplicativi. Privacy by design: IP hashato, retention con pulizia allegati, snapshot fields, integrazione DSAR WordPress + DB Privacy Hub, informativa privacy per singolo form, monitoraggio conformità consenso GDPR. Webhook async con retry + HMAC signing.
- * Version: 2.25.0
+ * Version: 2.26.0
  * Author: Davide Bertolino
  * Author URI: https://www.davidebertolino.it
  * Text Domain: db-form-builder
+ * Domain Path: /languages
  * Requires at least: 5.8
  * Requires PHP: 7.4
  * License: GPL v2 or later
@@ -14,7 +15,7 @@
 
 if (!defined('ABSPATH')) exit;
 
-define('DBFB_VERSION', '2.25.0');
+define('DBFB_VERSION', '2.26.0');
 define('DBFB_PLUGIN_DIR', plugin_dir_path(__FILE__));
 define('DBFB_PLUGIN_URL', plugin_dir_url(__FILE__));
 define('DBFB_PLUGIN_FILE', __FILE__);
@@ -52,6 +53,7 @@ if (class_exists('DB_GitHub_Updater')) {
 }
 
 // Includes
+require_once DBFB_PLUGIN_DIR . 'inc/class-i18n.php';
 require_once DBFB_PLUGIN_DIR . 'inc/class-core.php';
 require_once DBFB_PLUGIN_DIR . 'inc/class-builder.php';
 require_once DBFB_PLUGIN_DIR . 'inc/class-submit.php';

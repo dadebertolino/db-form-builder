@@ -111,6 +111,9 @@ class DB_Form_Builder {
         // Import / export dei form come file JSON (2.18.0).
         DBFB_Import_Export::init();
 
+        // Lingua del form e traduzioni del plugin (2.26.0).
+        DBFB_I18n::init();
+
         // Repository delle risposte (2.19.0): backfill di subject_hash.
         DBFB_Submissions_Repository::init();
 
@@ -805,27 +808,9 @@ class DB_Form_Builder {
             // 2.13.0: configurazione del consent gate lato client. Tutti i
             // valori dipendono dal sito, mai dal visitatore: cache-safe.
             'recaptcha' => self::recaptcha_client_config(),
-            // 2.12.0: stringhe dell'interfaccia, traducibili.
-            'strings' => [
-                'file_type' => __('Formato non ammesso', 'db-form-builder'),
-                /* translators: %s: dimensione massima in MB */
-                'file_too_large' => __('File troppo grande (max %s MB)', 'db-form-builder'),
-                /* translators: %s: nome del file */
-                'remove_file' => __('Rimuovi %s', 'db-form-builder'),
-                'file_errors' => __('Correggi gli errori nei file allegati prima di inviare.', 'db-form-builder'),
-                'generic_error' => __('Si è verificato un errore. Riprova.', 'db-form-builder'),
-                'recaptcha_error' => __('Errore reCAPTCHA. Ricarica la pagina e riprova.', 'db-form-builder'),
-                'recaptcha_required' => __('Completa la verifica "Non sono un robot"', 'db-form-builder'),
-                // 2.13.0: consent gate client-side ed errori espliciti del submit.
-                'recaptcha_consent' => __('Per inviare il modulo accetta i cookie necessari alla verifica anti-spam.', 'db-form-builder'),
-                'recaptcha_loading' => __('Verifica anti-spam in caricamento, riprova tra qualche istante.', 'db-form-builder'),
-                'bad_origin' => __('Richiesta non valida: ricarica la pagina e riprova.', 'db-form-builder'),
-                'rate_limited' => __('Troppi invii in poco tempo. Riprova tra qualche minuto.', 'db-form-builder'),
-                'session_expired' => __('Sessione scaduta: ricarica la pagina e riprova.', 'db-form-builder'),
-                'required' => __('Questo campo è obbligatorio', 'db-form-builder'),
-                /* translators: 1: passo corrente, 2: numero totale di passi */
-                'step_progress' => __('Passo %1$s di %2$s', 'db-form-builder'),
-            ],
+            // 2.12.0: stringhe dell'interfaccia, traducibili (2.26.0: in DBFB_I18n,
+            // condivise con l'attributo data-dbfb-strings dei form in altra lingua).
+            'strings' => DBFB_I18n::js_strings(),
         ]);
     }
 
@@ -980,9 +965,17 @@ class DB_Form_Builder {
 
         if (empty($form_fields)) return '';
 
+        // 2.26.0: il form viene reso nella sua lingua, se diversa da quella del sito.
+        $dbfb_lang_switched = DBFB_I18n::switch_to_form_locale($form_settings);
+
         ob_start();
         include DBFB_PLUGIN_DIR . 'templates/frontend/form.php';
-        return ob_get_clean();
+        $html = ob_get_clean();
+
+        if ($dbfb_lang_switched) {
+            DBFB_I18n::restore();
+        }
+        return $html;
     }
 
     // =========================================================

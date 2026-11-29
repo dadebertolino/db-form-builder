@@ -42,6 +42,12 @@ class DBFB_Submit {
         $form_settings = get_post_meta($form_id, '_dbfb_settings', true) ?: [];
         $global_settings = DB_Form_Builder::get_global_settings();
 
+        // 2.26.0: messaggi di risposta, validazione ed email di conferma nella
+        // lingua del form. Riepilogo e notifica admin restano nella lingua del
+        // sito (DBFB_I18n::in_site_locale() più sotto). La richiesta termina con
+        // wp_send_json_*: nessun restore necessario.
+        DBFB_I18n::switch_to_form_locale($form_settings);
+
         // Sicurezza (2.11.1): sanitizza i valori inviati PER TIPO di campo
         // prima di qualsiasi uso (salvataggio DB, email, webhook, render admin).
         // I valori arrivano da json_decode del POST e senza questo passaggio
@@ -293,8 +299,10 @@ class DBFB_Submit {
             DB_Form_Builder::debug_log('Errore inserimento DB - ' . $wpdb->last_error);
         }
 
-        // Email
-        $placeholders = DBFB_Email::prepare_placeholders($form, $form_fields, $form_data, $form_settings);
+        // Email (riepilogo per l'amministratore: lingua del sito).
+        $placeholders = DBFB_I18n::in_site_locale(function () use ($form, $form_fields, $form_data, $form_settings) {
+            return DBFB_Email::prepare_placeholders($form, $form_fields, $form_data, $form_settings);
+        });
 
         $user_email = '';
         foreach ($form_fields as $field) {
@@ -320,7 +328,11 @@ class DBFB_Submit {
             // Link di revoca solo se almeno un consenso è stato dato.
             '{revoca_consenso}' => DBFB_Consents::active_for_submission($submission_id) ? DBFB_Consents::revoke_url($submission_id) : '',
         ];
-        $placeholders = array_merge($placeholders, $consent_placeholders);
+        // Per l'amministratore il riepilogo dei consensi è nella lingua del sito.
+        $admin_consents = DBFB_I18n::in_site_locale(function () use ($consent_rows) {
+            return ['{consensi}' => DBFB_Consents::summary_text($consent_rows)];
+        });
+        $placeholders = array_merge($placeholders, $consent_placeholders, $admin_consents);
 
         if (!empty($form_settings['send_confirmation']) && $user_email) {
             // 2.13.0: nella conferma all'utente gli allegati compaiono solo
@@ -331,7 +343,9 @@ class DBFB_Submit {
         }
 
         if (!empty($form_settings['send_admin_notification']) && !empty($form_settings['admin_email'])) {
-            DBFB_Email::send_admin($form_settings, $placeholders);
+            DBFB_I18n::in_site_locale(function () use ($form_settings, $placeholders) {
+                DBFB_Email::send_admin($form_settings, $placeholders);
+            });
         }
 
         // Webhook
