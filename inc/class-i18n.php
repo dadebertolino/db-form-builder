@@ -101,7 +101,7 @@ class DBFB_I18n {
         if (!switch_to_locale($locale)) {
             return false;
         }
-        self::$switched++;
+        ++self::$switched;
         return true;
     }
 
@@ -111,7 +111,7 @@ class DBFB_I18n {
     public static function restore() {
         if (self::$switched > 0) {
             restore_previous_locale();
-            self::$switched--;
+            --self::$switched;
         }
     }
 
